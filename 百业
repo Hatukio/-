@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>燕云十六声 - 百业成员展示</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c69749;
+            --secondary-color: #735f32;
+            --accent-color: #b8621b;
+            --dark-bg: #282425;
+            --darker-bg: #1c1a1a;
+            --light-text: #f0e6d2;
+            --border-color: #6b5b3c;
+            --card-bg: #3a3226;
+            --input-bg: #2a2520;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'ZCOOL QingKe HuangYou', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: var(--darker-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            background-image: url('https://img.zcool.cn/community/01d5fc5f6c111111203ee04b1e1f47.jpg?x-oss-process=image/resize,m_fill,w_1600,h_900,limit_0/auto-orient,1/sharpen,100/format,webp/quality,Q_100');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        
+        .overlay {
+            background: rgba(20, 18, 16, 0.85);
+            min-height: 100vh;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background: linear-gradient(to bottom, rgba(198, 151, 73, 0.9), rgba(115, 95, 50, 0.8));
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-icon {
+            margin-right: 12px;
+            font-size: 2.5rem;
+            color: #e6c875;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.8rem;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: url('https://img.zcool.cn/community/01acfc5f6c111111203ee04b1e1f47.jpg?x-oss-process=image/resize,m_fill,w_1600,h_600,limit_0/auto-orient,1/sharpen,100/format,webp/quality,Q_100') no-repeat center center/cover;
+            position: relative;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            font-family: 'Ma Shan Zheng', cursive;
+            color: #e6c875;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, var(--accent-color), #8b4513);
+            color: var(--light-text);
+            padding: 1rem 2.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            border: 1px solid #a56a3c;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to bottom, #c97c35, #7a3d10);
+        }
+        
+        /* 内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #e6c875;
+            position: relative;
+            padding-bottom: 1rem;
+            font-size: 2.2rem;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+            border-radius: 2px;
+        }
+        
+        /* 控制面板 */
+        .control-panel {
+            background: rgba(40, 36, 33, 0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a99a7a;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--light-text);
+            cursor: pointer;
+            min-width: 150px;
+        }
+        
+        /* 数据管理按钮 */
+        .data-management {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .data-btn {
+            background: linear-gradient(to bottom, #735f32, #c69749);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .data-btn:hover {
+            background: linear-gradient(to bottom, #c69749, #e6c875);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 统计信息 */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(to bottom, var(--card-bg), #322a20);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #e6c875;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #a99a7a;
+            font-size: 1.1rem;
+        }
+        
+        /* 添加成员区域 */
+        .add-member-form {
+            background: rgba(40, 36, 33, 0.8);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 4rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+            color: #c69749;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(198, 151, 73, 0.3);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .image-upload {
+            border: 2px dashed var(--border-color);
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(42, 37, 32, 0.5);
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(42, 37, 32, 0.8);
+        }
+        
+        .image-upload i {
+            font-size: 3.5rem;
+            color: #6b5b3c;
+            margin-bottom: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .image-upload:hover i {
+            color: var(--primary-color);
+        }
+        
+        .image-upload p {
+            margin: 0;
+            color: #a99a7a;
+        }
+        
+        #image-preview {
+            max-width: 100%;
+            max-height: 220px;
+            margin-top: 1.5rem;
+            display: none;
+            border-radius: 5px;
+            border: 2px solid var(--border-color);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to bottom, #c69749, #8e6b3a);
+            color: var(--light-text);
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            border: 1px solid #a58a5c;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to bottom, #d4a959, #9e7942);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 成员网格 */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .member-card {
+            background: linear-gradient(to bottom, var(--card-bg), #322a20);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+        
+        .member-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .member-card:hover .member-image img {
+            transform: scale(1.1);
+        }
+        
+        .member-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(40, 36, 33, 0.9), transparent);
+        }
+        
+        .member-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 0.8rem;
+            z-index: 2;
+        }
+        
+        .member-actions button {
+            background: rgba(40, 36, 33, 0.8);
+            border: 1px solid var(--border-color);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a99a7a;
+        }
+        
+        .member-actions button:hover {
+            background: var(--primary-color);
+            color: var(--light-text);
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 1.8rem;
+        }
+        
+        .member-school {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .member-school i {
+            margin-right: 8px;
+        }
+        
+        .member-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.6rem;
+            color: #e6c875;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .member-id {
+            color: #a99a7a;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .member-id i {
+            margin-right: 8px;
+        }
+        
+        .member-level {
+            display: inline-block;
+            background: linear-gradient(to right, #8b4513, var(--accent-color));
+            color: var(--light-text);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .martial-arts {
+            margin-bottom: 1.2rem;
+        }
+        
+        .martial-title {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .martial-title i {
+            margin-right: 8px;
+        }
+        
+        .martial-item {
+            background: rgba(42, 37, 32, 0.7);
+            padding: 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .martial-name {
+            font-weight: bold;
+            color: #e6c875;
+        }
+        
+        .martial-level {
+            font-size: 0.9rem;
+            color: #a99a7a;
+            float: right;
+        }
+        
+        .member-desc {
+            font-size: 0.95rem;
+            color: #a99a7a;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        /* 游戏官网链接 */
+        .official-website {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .official-link {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(to right, #735f32, #c69749);
+            color: white;
+            padding: 1rem 2rem;
+            borderRadius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid #a58a5c;
+        }
+        
+        .official-link:hover {
+            background: linear-gradient(to right, #c69749, #e6c875);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .official-link i {
+            margin-right: 0.8rem;
+        }
+        
+        /* 咨询区域样式 */
+        .consultation {
+            background: rgba(40, 36, 33, 0.8);
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid var(--border-color);
+        }
+        
+        .consultation-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(58, 50, 38, 0.7);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        }
+        
+        .consultation-form .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .consultation-form .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+            color: #c69749;
+            font-size: 1.1rem;
+        }
+        
+        .consultation-form .form-group input, 
+        .consultation-form .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+        
+        .consultation-form .form-group input:focus, 
+        .consultation-form .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(198, 151, 73, 0.3);
+        }
+        
+        .consultation-form .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .consultation-form .form-group.full {
+            width: 100%;
+        }
+        
+        .consultation-form .submit-btn {
+            margin-top: 1rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .consultation {
+                padding: 3rem 1rem;
+            }
+            
+            .consultation-form {
+                padding: 1.5rem;
+            }
+            
+            .control-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+            }
+            
+            .data-management {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* 水墨装饰 */
+        .ink-decoration {
+            position: absolute;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .ink-1 {
+            top: 15%;
+            left: 5%;
+            font-size: 300px;
+            transform: rotate(-15deg);
+        }
+        
+        .ink-2 {
+            bottom: 10%;
+            right: 5%;
+            font-size: 250px;
+            transform: rotate(20deg);
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+        
+        /* 消息提示 */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            border-left: 4px solid var(--primary-color);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            border-left-color: var(--success-color);
+        }
+        
+        .toast.error {
+            border-left-color: var(--danger-color);
+        }
+        
+        .toast i {
+            font-size: 1.2rem;
+        }
+        
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #6b5b3c;
+            margin-bottom: 1.5rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.8rem;
+            color: #e6c875;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            color: #a99a7a;
+            font-size: 1.1rem;
+        }
+        
+        /* 部署指南 */
+        .deployment-guide {
+            background: rgba(40, 36, 33, 0.8);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin: 3rem 0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        }
+        
+        .deployment-guide h2 {
+            color: #e6c875;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .guide-step {
+            background: rgba(58, 50, 38, 0.7);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .guide-step h3 {
+            color: #c69749;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .guide-step p {
+            color: #a99a7a;
+        }
+        
+        /* Netlify成功消息 */
+        .netlify-success {
+            display: none;
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid var(--success-color);
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <!-- 水墨装饰 -->
+        <div class="ink-decoration ink-1">武</div>
+        <div class="ink-decoration ink-2">侠</div>
+        
+        <!-- 导航栏 -->
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <span class="logo-icon">⚔️</span>
+                    <span>燕云十六声</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#members">百业成员</a></li>
+                    <li><a href="#add-member">添加信息</a></li>
+                    <li><a href="#deployment">部署指南</a></li>
+                    <li><a href="#consultation">官网咨询</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>燕云十六声 百业风云录</h1>
+                <p>汇聚江湖各大门派精英，展示武者风采，共谱武林传奇</p>
+                <a href="#add-member" class="btn">添加我的角色信息</a>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- 游戏官网链接 -->
+            <div class="official-website">
+                <a href="https://www.yysls.cn/fab/baidu/" class="official-link" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>访问《燕云十六声》官方网站
+                </a>
+            </div>
+
+            <!-- Netlify表单成功消息 -->
+            <div class="netlify-success" id="netlify-success">
+                <i class="fas fa-check-circle"></i>
+                <span>表单提交成功！您的信息已成功记录。</span>
+            </div>
+
+            <!-- 添加成员表单 - 集成Netlify Forms -->
+            <section id="add-member">
+                <h2 class="section-title">添加我的角色信息</h2>
+                <div class="add-member-form">
+                    <form name="member-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="member-form" />
+                        <p class="hidden">
+                            <label>不要填写这个字段（防垃圾邮件）: <input name="bot-field" /></label>
+                        </p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="member-name"><i class="fas fa-user"></i> 角色名称</label>
+                                <input type="text" id="member-name" name="member-name" placeholder="请输入您的角色名称" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="member-school"><i class="fas falandmark"></i> 所属门派</label>
+                                <select id="member-school" name="member-school" required>
+                                    <option value="">请选择门派</option>
+                                    <option value="天泉">天泉</option>
+                                    <option value="青溪">青溪</option>
+                                    <option value="狂澜">狂澜</option>
+                                    <option value="三更天">三更天</option>
+                                    <option value="九流门">九流门</option>
+                                    <option value="醉花阴">醉花阴</option>
+                                    <option value="梨园">梨园</option>
+                                    <option value="孤云">孤云</option>
+                                    <option value="无心谷">无心谷</option>
+                                    <option value="文津馆">文津馆</option>
+                                    <option value="墨山道">墨山道</option>
+                                    <option value="无门无派">无门无派</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="member-id"><i class="fas fa-id-card"></i> 游戏ID</label>
+                                <input type="text" id="member-id" name="member-id" placeholder="请输入您的游戏ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="member-level"><i class="fas fa-star"></i> 角色等级</label>
+                                <input type="number" id="member-level" name="member-level" placeholder="请输入您的角色等级" min="1" max="95">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="main-martial"><i class="fas fa-fist-raised"></i> 主武学</label>
+                                <select id="main-martial" name="main-martial" required>
+                                    <option value="">请选择主武学</option>
+                                    <option value="无名剑法">无名剑法</option>
+                                    <option value="无名枪法">无名枪法</option>
+                                    <option value="积矩九剑">积矩九剑</option>
+                                    <option value="九曲惊神枪">九曲惊神枪</option>
+                                    <option value="九重春色">九重春色</option>
+                                    <option value="青山执笔">青山执笔</option>
+                                    <option value="粟子游尘">粟子游尘</option>
+                                    <option value="泥犁三垢">泥犁三垢</option>
+                                    <option value="粟子行云">粟子行云</option>
+                                    <option value="醉梦游春">醉梦游春</option>
+                                    <option value="明川药典">明川药典</option>
+                                    <option value="千香引魂蛊">千香引魂蛊</option>
+                                    <option value="嗟夫刀法">嗟夫刀法</option>
+                                    <option value="八方风雷枪">八方风雷枪</option>
+                                    <option value="斩雪刀法">斩雪刀法</option>
+                                    <option value="十方破阵">十方破阵</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="main-martial-level"><i class="fas fa-signal"></i> 主武学等级</label>
+                                <input type="number" id="main-martial-level" name="main-martial-level" placeholder="主武学等级" min="1" max="95">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="secondary-martial"><i class="fas fa-hand-rock"></i> 副武学</label>
+                                <select id="secondary-martial" name="secondary-martial">
+                                    <option value="">请选择副武学</option>
+                                    <option value="无名剑法">无名剑法</option>
+                                    <option value="无名枪法">无名枪法</option>
+                                    <option value="积矩九剑">积矩九剑</option>
+                                    <option value="九曲惊神枪">九曲惊神枪</option>
+                                    <option value="九重春色">九重春色</option>
+                                    <option value="青山执笔">青山执笔</option>
+                                    <option value="粟子游尘">粟子游尘</option>
+                                    <option value="泥犁三垢">泥犁三垢</option>
+                                    <option value="粟子行云">粟子行云</option>
+                                    <option value="醉梦游春">醉梦游春</option>
+                                    <option value="明川药典">明川药典</option>
+                                    <option value="千香引魂蛊">千香引魂蛊</option>
+                                    <option value="嗟夫刀法">嗟夫刀法</option>
+                                    <option value="八方风雷枪">八方风雷枪</option>
+                                    <option value="斩雪刀法">斩雪刀法</option>
+                                    <option value="十方破阵">十方破阵</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="secondary-martial-level"><i class="fas fa-signal"></i> 副武学等级</label>
+                                <input type="number" id="secondary-martial-level" name="secondary-martial-level" placeholder="副武学等级" min="1" max="95">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="member-desc"><i class="fas fa-file-alt"></i> 角色描述</label>
+                            <textarea id="member-desc" name="member-desc" placeholder="请输入您的角色介绍或武学特点..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-camera"></i> 角色照片上传</label>
+                            <div class="image-upload" id="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>点击或拖拽上传角色照片</p>
+                                <input type="file" id="image-upload" name="image-upload" accept="image/*" style="display: none;">
+                                <img id="image-preview" alt="图片预览">
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">提交角色信息</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 部署指南 -->
+            <section id="deployment" class="deployment-guide">
+                <h2 class="section-title">部署到云服务器指南</h2>
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <h3><i class="fas fa-1"></i> 保存HTML文件</h3>
+                        <p>将本页另存为HTML文件（右键 → 另存为），命名为<code>index.html</code></p>
+                    </div>
+                    <div class="guide-step">
+                        <h3><i class="fas fa-2"></i> 创建GitHub仓库</h3>
+                        <p>访问<a href="https://github.com" target="_blank">GitHub</a>，注册账号并创建新仓库，上传HTML文件</p>
+                    </div>
+                    <div class="guide-step">
+                        <h3><i class="fas fa-3"></i> 部署到Netlify</h3>
+                        <p>访问<a href="https://netlify.com" target="_blank">Netlify</a>，使用GitHub登录，选择仓库并部署</p>
+                    </div>
+                    <div class="guide-step">
+                        <h3><i class="fas fa-4"></i> 配置表单处理</h3>
+                        <p>在Netlify控制台的"Forms"部分查看提交的表单数据</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://app.netlify.com/start" class="btn" target="_blank">
+                        <i class="fas fa-rocket"></i> 立即部署到Netlify
+                    </a>
+                </div>
+            </section>
+
+            <!-- 成员展示 -->
+            <section id="members">
+                <h2 class="section-title">百业成员风采</h2>
+                
+                <!-- 说明 -->
+                <div style="text-align: center; margin-bottom: 2rem; color: #a99a7a;">
+                    <p><i class="fas fa-info-circle"></i> 成员信息将通过Netlify Forms收集，部署后即可查看</p>
+                </div>
+                
+                <div class="members-grid" id="members-container">
+                    <!-- 示例成员卡片 -->
+                    <div class="member-card">
+                        <div class="member-image">
+                            <img src="https://img.zcool.cn/community/01e5fc5f6c111111203ee04b1e1f47.jpg?x-oss-process=image/resize,m_fill,w_600,h_400,limit_0/auto-orient,1/sharpen,100/format,webp/quality,Q_100" alt="示例成员">
+                        </div>
+                        <div class="member-info">
+                            <div class="member-school"><i class="fas fa-landmark"></i> 天泉</div>
+                            <h3 class="member-name">示例成员</h3>
+                            <p class="member-id"><i class="fas fa-id-card"></i> ID: example_001</p>
+                            <span class="member-level">Lv. 80</span>
+                            
+                            <div class="martial-arts">
+                                <div class="martial-title"><i class="fas fa-fist-raised"></i> 武学修为</div>
+                                <div class="martial-item">
+                                    <span class="martial-name">无名剑法</span>
+                                    <span class="martial-level">Lv. 9</span>
+                                </div>
+                                <div class="martial-item">
+                                    <span class="martial-name">积矩九剑</span>
+                                    <span class="martial-level">Lv. 8</span>
+                                </div>
+                            </div>
+                            
+                            <p class="member-desc">这是一个示例成员卡片，部署后将会显示真实提交的数据。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 咨询区域 -->
+        <section id="consultation" class="consultation">
+            <h2 class="section-title">官网咨询</h2>
+            <form name="consultation-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="consultation-form">
+                <input type="hidden" name="form-name" value="consultation-form" />
+                <p class="hidden">
+                    <label>不要填写这个字段（防垃圾邮件）: <input name="bot-field" /></label>
+                </p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> 您的姓名</label>
+                        <input type="text" id="name" name="name" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> 电子邮箱</label>
+                        <input type="email" id="email" name="email" placeholder="请输入邮箱">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject"><i class="fas fa-tag"></i> 咨询主题</label>
+                    <input type="text" id="subject" name="subject" placeholder="请输入咨询主题">
+                </div>
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> 咨询内容</label>
+                    <textarea id="message" name="message" placeholder="请输入您的咨询内容..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交咨询</button>
+            </form>
+        </section>
+
+        <script>
+            // 页面加载时初始化
+            document.addEventListener('DOMContentLoaded', function() {
+                // 检查URL参数，判断是否来自Netlify表单提交
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get('submitted') === 'true') {
+                    document.getElementById('netlify-success').style.display = 'block';
+                    
+                    // 滚动到成功消息
+                    setTimeout(() => {
+                        document.getElementById('netlify-success').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 500);
+                }
+                
+                // 设置图片上传功能
+                setupImageUpload();
+            });
+
+            // 设置图片上传功能
+            function setupImageUpload() {
+                const uploadArea = document.getElementById('upload-area');
+                const fileInput = document.getElementById('image-upload');
+                const imagePreview = document.getElementById('image-preview');
+                
+                if (!uploadArea || !fileInput) return;
+                
+                uploadArea.addEventListener('click', () => {
+                    fileInput.click();
+                });
+                
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = 'var(--primary-color)';
+                    uploadArea.style.backgroundColor = 'rgba(198, 151, 73, 0.1)';
+                });
+                
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.style.borderColor = 'var(--border-color)';
+                    uploadArea.style.backgroundColor = 'rgba(42, 37, 32, 0.5)';
+                });
+                
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = 'var(--border-color)';
+                    uploadArea.style.backgroundColor = 'rgba(42, 37, 32, 0.5)';
+                    
+                    if (e.dataTransfer.files.length) {
+                        fileInput.files = e.dataTransfer.files;
+                        previewImage(e.dataTransfer.files[0]);
+                    }
+                });
+                
+                fileInput.addEventListener('change', () => {
+                    if (fileInput.files.length) {
+                        previewImage(fileInput.files[0]);
+                    }
+                });
+                
+                function previewImage(file) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        uploadArea.querySelector('i').style.display = 'none';
+                        uploadArea.querySelector('p').style.display = 'none';
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            // 为表单添加提交后的重定向
+            document.addEventListener('DOMContentLoaded', function() {
+                const forms = document.querySelectorAll('form[data-netlify="true"]');
+                
+                forms.forEach(form => {
+                    form.addEventListener('submit', function() {
+                        // 获取当前URL
+                        const currentUrl = window.location.href.split('?')[0];
+                        // 设置重定向URL，添加submitted参数
+                        const redirectUrl = currentUrl + '?submitted=true';
+                        
+                        // 创建隐藏输入框来设置重定向
+                        let redirectInput = form.querySelector('input[name="_redirect"]');
+                        if (!redirectInput) {
+                            redirectInput = document.createElement('input');
+                            redirectInput.type = 'hidden';
+                            redirectInput.name = '_redirect';
+                            form.appendChild(redirectInput);
+                        }
+                        redirectInput.value = redirectUrl;
+                    });
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>
